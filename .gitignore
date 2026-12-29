@@ -1,0 +1,50 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/app/src/main/cpp/tinyasr/target
+local.properties
+
+# Signing secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+secrets.properties
+google-services.json
+*.p12
+*.pfx
+*.pem
+*.key
+.aws/
+
+# Local IDE, agent, and edit-history state
+.idea/
+.history/
+.lh/
+.agents/
+.codex/
+
+# Generated builds and release artifacts, at any project depth
+**/build/
+**/.cxx/
+**/target/
+*.apk
+*.aab
+
+# Internal project planning notes
+/Kothon Android voice typing app build specification.md

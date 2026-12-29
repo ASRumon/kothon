@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Kothon</string>
+    <string name="voice_keyboard_name">Kothon Voice Keyboard</string>
+    <string name="voice_keyboard_hint">Tap the microphone to dictate into this field.</string>
+    <string name="voice_keyboard_mic">Dictate</string>
+    <string name="voice_keyboard_stop">Stop</string>
+    <string name="voice_keyboard_listening">Listening... speak now</string>
+    <string name="voice_keyboard_finishing">Finishing dictation...</string>
+    <string name="voice_keyboard_private_field">Voice typing is disabled for this private field.</string>
+    <string name="voice_keyboard_change_language">Change dictation language</string>
+    <string name="voice_keyboard_cursor_left">Move cursor left</string>
+    <string name="voice_keyboard_cursor_right">Move cursor right</string>
+    <string name="voice_keyboard_cut">Cut selected text</string>
+    <string name="voice_keyboard_copy">Copy selected text</string>
+    <string name="voice_keyboard_paste">Paste text</string>
+    <string name="voice_keyboard_comma">Comma</string>
+    <string name="voice_keyboard_period">Full stop</string>
+    <string name="voice_keyboard_space">Space</string>
+    <string name="voice_keyboard_clipboard">Clipboard</string>
+    <string name="voice_keyboard_clipboard_empty">No clipboard text available. Copy text to see it here.</string>
+    <string name="voice_keyboard_pin_clipboard">Pin or unpin clipboard text</string>
+    <string name="voice_keyboard_pinned">Pinned snippets (tap to insert, hold to unpin)</string>
+    <string name="voice_keyboard_close_clipboard">Close clipboard panel</string>
+    <string name="voice_keyboard_backspace">Backspace. Drag left to delete characters; swipe faster to delete words.</string>
+    <string name="voice_keyboard_enter">Enter</string>
+    <string name="voice_keyboard_go">Go</string>
+    <string name="voice_keyboard_search">Search</string>
+    <string name="voice_keyboard_send">Send</string>
+    <string name="voice_keyboard_next">Next</string>
+    <string name="voice_keyboard_done">Done</string>
+    <string name="voice_keyboard_no_editor">Text field is no longer available.</string>
+    <string name="voice_keyboard_language_next">Language changed to %1$s for the next recording.</string>
+    <string name="voice_keyboard_setup_title">Voice keyboard</string>
+    <string name="voice_keyboard_setup_summary">Enable Kothon Voice Keyboard in Android keyboard settings. Select it from the keyboard switcher when you want to dictate. Your current keyboard remains available.</string>
+    <string name="voice_keyboard_setup_action">Open keyboard settings</string>
+    <string name="accessibility_service_description">Kothon Voice Typing Overlay helps you dictate text into any focused input field using an overlay bar.</string>
+</resources>
