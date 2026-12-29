@@ -1,8 +1,25 @@
+<p align="center">
+  <img src="Asset-2kothon.png" alt="Kothon logo" width="160">
+</p>
+
 # Kothon Voice Typing
 
 **Fast, private voice typing for Android.** Speak into the text field you are already using, and Kothon turns your speech into text on your phone.
 
 Kothon is designed for people who want voice typing without sending recordings to a cloud transcription service. Download a language pack once, then dictate offline.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="ss/photo_2026-12-29_17-04-19.jpg" alt="Kothon floating voice bar above a text field and keyboard" width="220"><br>Floating voice bar</td>
+    <td align="center"><img src="ss/photo_2026-12-29_17-04-21.jpg" alt="Kothon voice keyboard" width="220"><br>Optional voice keyboard</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="ss/photo_2026-12-29_17-04-23.jpg" alt="Kothon appearance and typing settings" width="220"><br>Settings</td>
+    <td align="center"><img src="ss/photo_2026-12-29_17-04-24.jpg" alt="Kothon language pack picker" width="220"><br>Download language packs</td>
+  </tr>
+</table>
 
 ## What Kothon does
 
