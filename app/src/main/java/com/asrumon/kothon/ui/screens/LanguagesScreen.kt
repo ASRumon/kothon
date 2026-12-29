@@ -83,9 +83,7 @@ fun LanguagesScreen(
                         item = pack,
                         selectedLanguages = selectedLanguages,
                         onLanguageSelected = { code, checked ->
-                            val newSet = selectedLanguages.toMutableSet()
-                            if (checked) newSet.add(code) else newSet.remove(code)
-                            scope.launch { repository.setSelectedLanguages(newSet) }
+                            scope.launch { repository.setLanguageSelected(code, checked) }
                         }
                     )
                 }

@@ -49,7 +49,7 @@ fun AboutScreen(
             )
 
             Text(
-                text = "Version 1.0.0 (Build 1)",
+                text = "Version 1.0.1 (Build 2)",
                 style = MaterialTheme.typography.bodyMedium
             )
 

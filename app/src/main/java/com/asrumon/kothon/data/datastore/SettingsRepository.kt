@@ -93,11 +93,18 @@ class SettingsRepository(private val context: Context) {
         (prefs[KEY_FLOATING_BAR_X_DP] ?: 0) to (prefs[KEY_FLOATING_BAR_Y_DP] ?: 250)
     }
 
-    suspend fun setSelectedLanguages(languages: Set<String>) {
+    suspend fun setLanguageSelected(code: String, selected: Boolean) {
         context.dataStore.edit { prefs ->
-            prefs[KEY_SELECTED_LANGUAGES] = languages
+            val languages = prefs[KEY_SELECTED_LANGUAGES] ?: setOf("en", "bn")
+            prefs[KEY_SELECTED_LANGUAGES] = if (selected) languages + code else languages - code
         }
     }
+
+    fun orderSelectedLanguages(languages: Set<String>): List<String> =
+        buildList {
+            if ("en" in languages) add("en")
+            addAll(languages.filterNot { it == "en" }.sorted())
+        }
 
     suspend fun setActiveLanguage(langCode: String) {
         context.dataStore.edit { prefs ->

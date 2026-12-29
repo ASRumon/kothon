@@ -32,7 +32,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -74,11 +73,18 @@ class KothonInputMethodService : InputMethodService() {
         settings = SettingsRepository(applicationContext)
         speechEngine = SpeechEngine(applicationContext)
         serviceScope.launch {
-            languageCodes = settings.selectedLanguagesFlow.first().toList().ifEmpty { listOf("bn", "en") }
-            activeLanguage = settings.activeLanguageFlow.first().let { code ->
-                if (code in languageCodes) code else languageCodes.first()
+            combine(settings.selectedLanguagesFlow, settings.activeLanguageFlow) { languages, active ->
+                languages to active
+            }.collect { (languages, savedActiveLanguage) ->
+                languageCodes = settings.orderSelectedLanguages(languages)
+                val nextActiveLanguage = savedActiveLanguage.takeIf { it in languageCodes }
+                    ?: languageCodes.firstOrNull().orEmpty()
+                activeLanguage = nextActiveLanguage
+                if (nextActiveLanguage.isNotEmpty() && nextActiveLanguage != savedActiveLanguage) {
+                    settings.setActiveLanguage(nextActiveLanguage)
+                }
+                updateLanguageButton()
             }
-            updateLanguageButton()
         }
         serviceScope.launch {
             combine(settings.themeModeFlow, settings.dynamicColorFlow) { mode, dynamic -> mode to dynamic }
@@ -131,11 +137,10 @@ class KothonInputMethodService : InputMethodService() {
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         privateField = info?.inputType?.let(::isPasswordInput) == true
-        micButton?.isEnabled = !privateField
+        micButton?.isEnabled = !privateField && languageCodes.isNotEmpty()
         updateEnterButton(info)
         statusText?.text = if (privateField) getString(R.string.voice_keyboard_private_field)
         else getString(R.string.voice_keyboard_hint)
-        refreshLanguages()
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -578,16 +583,13 @@ class KothonInputMethodService : InputMethodService() {
         if (recording) statusText?.text = getString(R.string.voice_keyboard_language_next, activeLanguage.uppercase())
     }
 
-    private fun refreshLanguages() {
-        serviceScope.launch {
-            languageCodes = settings.selectedLanguagesFlow.first().toList().ifEmpty { listOf("bn", "en") }
-            if (activeLanguage !in languageCodes) activeLanguage = languageCodes.first()
-            updateLanguageButton()
-        }
-    }
-
     private fun updateLanguageButton() {
-        languageButton?.text = activeLanguage.uppercase()
+        languageButton?.text = activeLanguage.uppercase().ifBlank { "--" }
+        languageButton?.isEnabled = languageCodes.isNotEmpty()
+        micButton?.isEnabled = !privateField && languageCodes.isNotEmpty()
+        if (!recording && !privateField && languageCodes.isEmpty()) {
+            statusText?.text = "Select a downloaded language in Kothon"
+        }
     }
 
     private fun updateRecordingUi() {
@@ -595,7 +597,7 @@ class KothonInputMethodService : InputMethodService() {
         micButton?.contentDescription = getString(
             if (recording) R.string.voice_keyboard_stop else R.string.voice_keyboard_mic
         )
-        micButton?.isEnabled = !privateField
+        micButton?.isEnabled = !privateField && languageCodes.isNotEmpty()
         if (!recording && !privateField) statusText?.text = getString(R.string.voice_keyboard_hint)
     }
 

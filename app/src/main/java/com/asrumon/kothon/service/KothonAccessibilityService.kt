@@ -49,6 +49,8 @@ import com.asrumon.kothon.engine.SpeechEngine
 import com.asrumon.kothon.ui.theme.KothonTheme
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 
 class KothonAccessibilityService : AccessibilityService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
@@ -102,9 +104,21 @@ class KothonAccessibilityService : AccessibilityService(), LifecycleOwner, ViewM
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
         serviceScope.launch {
-            activeLanguage.value = settingsRepository.activeLanguageFlow.first()
-            typingMode.value = settingsRepository.typingModeFlow.first()
-            selectedLanguages.value = settingsRepository.selectedLanguagesFlow.first().toList()
+            combine(settingsRepository.selectedLanguagesFlow, settingsRepository.activeLanguageFlow) { languages, active ->
+                languages to active
+            }.collect { (languages, savedActiveLanguage) ->
+                val orderedLanguages = settingsRepository.orderSelectedLanguages(languages)
+                selectedLanguages.value = orderedLanguages
+                val nextActiveLanguage = savedActiveLanguage.takeIf { it in orderedLanguages }
+                    ?: orderedLanguages.firstOrNull().orEmpty()
+                activeLanguage.value = nextActiveLanguage
+                if (nextActiveLanguage.isNotEmpty() && nextActiveLanguage != savedActiveLanguage) {
+                    settingsRepository.setActiveLanguage(nextActiveLanguage)
+                }
+            }
+        }
+        serviceScope.launch {
+            settingsRepository.typingModeFlow.collect { typingMode.value = it }
         }
         serviceScope.launch {
             val (xDp, yDp) = settingsRepository.floatingBarPositionFlow.first()
@@ -317,6 +331,7 @@ class KothonAccessibilityService : AccessibilityService(), LifecycleOwner, ViewM
 
                         IconButton(
                             onClick = { toggleRecording() },
+                            enabled = langList.isNotEmpty(),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = if (currentState == RecordingState.RECORDING)
                                     MaterialTheme.colorScheme.error
@@ -339,7 +354,7 @@ class KothonAccessibilityService : AccessibilityService(), LifecycleOwner, ViewM
                         FilterChip(
                             selected = true,
                             onClick = { cycleLanguage() },
-                            label = { Text(currentLang.uppercase(), style = MaterialTheme.typography.labelSmall) }
+                            label = { Text(currentLang.uppercase().ifBlank { "--" }, style = MaterialTheme.typography.labelSmall) }
                         )
 
                         IconButton(
@@ -374,6 +389,7 @@ class KothonAccessibilityService : AccessibilityService(), LifecycleOwner, ViewM
 
                         IconButton(
                             onClick = { toggleRecording() },
+                            enabled = langList.isNotEmpty(),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = if (currentState == RecordingState.RECORDING)
                                     MaterialTheme.colorScheme.error
